@@ -63,6 +63,18 @@ button,#hud,#ctl,#cv,#party,#toast{touch-action:manipulation}
 #combo{position:fixed;left:14px;top:calc(76px + env(safe-area-inset-top));z-index:3;pointer-events:none;font:16px var(--pf);color:#ff9d3b;text-shadow:3px 3px 0 #3a1606}
 #combo i{display:block;height:6px;margin-top:6px;background:#ff9d3b;width:var(--p,100%);box-shadow:0 0 0 2px #000}
 #shop{z-index:6;background:#0d0a12ee}
+#story{z-index:7;background:linear-gradient(#07050a55,#07050af0 70%);align-items:end;cursor:pointer}
+.stWrap{width:min(760px,100%);display:grid;gap:10px;margin-bottom:3vh}
+#stScene{width:100%;aspect-ratio:240/84;image-rendering:pixelated;box-shadow:0 0 0 3px #000,0 0 0 6px #3a2e46;clip-path:var(--notch);animation:stIn .5s ease-out}
+.stBox{width:100%;box-sizing:border-box;background:#1a1420;box-shadow:inset 0 0 0 3px var(--torch),inset 0 0 0 6px #000;clip-path:var(--notch);padding:18px;display:flex;gap:18px;align-items:flex-start;animation:stIn .35s ease-out}
+@keyframes stIn{from{transform:translateY(30px);opacity:0}}
+#stPic{width:120px;height:120px;image-rendering:pixelated;background:#0d0a12;box-shadow:inset 0 0 0 3px #3a2e46;flex:none}
+.stMain{flex:1;min-width:0;text-align:left}
+#stWho{font:12px var(--pf);color:var(--torch);display:block;min-height:12px}
+#stTxt{font:600 20px/1.4 'Pixelify Sans',monospace;color:var(--ink);min-height:4.4em;margin:10px 0 12px}
+.stBtns{display:flex;gap:10px;justify-content:flex-end;align-items:center}#stPg{margin-right:auto;font:10px var(--pf);color:var(--dim)}
+.stBox.nar{justify-content:center}.stBox.nar #stPic{display:none}.stBox.nar .stMain{text-align:center}.stBox.nar #stTxt{font-style:italic;color:#e8dcc8}
+@media (max-width:560px){#stPic{width:76px;height:76px}#stTxt{font-size:17px}.stBox{padding:14px;gap:12px}}
 #shopL{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
 @media(max-width:640px){#shopL{grid-template-columns:minmax(0,1fr)}}
 .shopI{display:grid;grid-template-columns:1fr auto;gap:4px 10px;text-align:left;padding:14px 16px;background:#2a2232;color:var(--ink);font:700 16px 'Pixelify Sans',monospace}
@@ -261,6 +273,7 @@ body.kb .tabRow::after{content:"(W) TO SWITCH TAB";grid-column:1/-1;font:700 13p
     <div class="btns"><button class="pxb" id="setReset">RESET TO DEFAULT</button><button class="main pxb" id="setClose" data-key="Esc">DONE</button></div>
   </div>
 </section>
+<section id="story" class="ov" hidden><div class="stWrap"><canvas id="stScene" width="240" height="84" hidden></canvas><div class="stBox" id="stBox"><canvas id="stPic" width="96" height="96"></canvas><div class="stMain"><b id="stWho"></b><p id="stTxt"></p><div class="stBtns"><span id="stPg"></span><button class="pxb" id="stSkip" data-key="Esc" data-pad="−">SKIP</button><button class="main pxb" id="stNext" data-key="Enter" data-pad="A">NEXT</button></div></div></div></div></section>
 <section id="shop" class="ov" hidden>
   <div class="in">
     <p class="big">MERCHANT</p>
@@ -273,7 +286,7 @@ body.kb .tabRow::after{content:"(W) TO SWITCH TAB";grid-column:1/-1;font:700 13p
   <div class="in help">
     <p class="big">HOW TO PLAY</p>
     <div class="hgrid">
-      <div class="hc pxb"><h3>GOAL</h3><p>Beat every monster in the room. When they are all gone, the door at the top opens. Walk through it to reach the next room. How deep can you go?</p><p>Room 1 is a practice room that walks you through everything.</p></div>
+      <div class="hc pxb"><h3>GOAL</h3><p>Beat every monster in the room. When they are all gone, the door at the top opens. Walk through it to reach the next room. How deep can you go?</p><p>Room 1 is a practice room that walks you through everything.</p><p><b>The story:</b> the old Dungeon Keeper has vanished. Beat the 7 Lords of the Deep (the bosses) to become the new Keeper. Story scenes can be skipped with SKIP (Esc / −).</p></div>
       <div class="hc pxb"><h3>CONTROLS</h3><ul><li><b>Move:</b> drag on the left side of the screen.</li><li><b>Attack:</b> hold the red button. You aim at the closest enemy by yourself.</li><li><b>Grab:</b> shows up when you stand on a weapon you can use.</li><li><b>Switch:</b> swap between your 2 weapons.</li></ul><p class="kb">Keyboard: WASD to move, Space attack, E grab, Q switch, F forge, 1–5 summon, Esc pause.</p></div>
       <div class="hc pxb"><h3>HEROES</h3><ul><li><b>Brute:</b> tough and hits hard, but slow. Punches up close and throws rocks at monsters that are out of reach. Picks up clubs, swords and spears.</li><li><b>Archer:</b> fast and shoots arrows. Stand still to shoot faster. Picks up knives and daggers.</li><li><b>Wizard:</b> weak staff, so tap the monster cards to summon helpers with blue energy. Beat a new kind of monster to unlock its card. Take weapons and tap Forge for a better staff. Once the staff is maxed, forging charges 5 <b>mega bolts</b> (double damage, bigger blast).</li><li><b>Weapons wear out!</b> Picked-up weapons break after a number of hits (the number next to the weapon name). Better weapons last longer. Starting weapons and staffs never break. See the WEAPONS tab on the hero screen for every weapon's stats.</li><li><b>Ninja:</b> super fast but very little health. Starts with a knife that never breaks and can only use knives, throwing knives and daggers. Bosses only do a bit over half damage to him. Tap <b>DASH</b> (Shift / R) to zoom through danger; you can't be hurt mid-dash. Dash is ready every 3 seconds.</li><li><b>Alchemist:</b> a lightning staff that jumps to up to 4 enemies. Tap Switch to buff mode, then hold the button to cast a random buff: <b>Damage</b> (+40%), <b>Speed</b> (+30%), <b>Distance</b> (+40% reach), <b>Shield</b> (40% less damage) or <b>Attack speed</b> (30% faster). Solo it buffs you; in co-op it buffs the closest teammate (or you). One buff every 4 seconds. Forge weapons into a better staff to make buffs last longer (8 seconds, +2 per upgrade). Once the staff is maxed, forging charges her next 5 zaps: they do full damage on every jump and stun each enemy for 2 seconds.</li><li><b>Warrior:</b> right in the middle at everything: health, speed and damage. Starts with a sling (a weak ranged weapon) and can grab every weapon monsters drop: clubs, spiked clubs, knives and daggers.</li><li><b>Witch:</b> throws potions that splash and hurt up to 4 monsters. She starts with 5 potions and 5 fire potions (less damage, but they set monsters on fire), gets 2 more potions each room, and slowly makes a new potion (every 5 seconds) when she has fewer than 5. Grab weapons and tap Brew to make 3 to 5 more (better weapons make more). Tap Switch to change between potions, fire potions and her enchanting hex: it turns an enemy to her side for 10 seconds (longer the more she brews), 3 times per room; a hex that misses doesn't use one up. Spawners can't be enchanted.</li><li><b>Healer:</b> tap Switch to change between attacking and healing. Holding the button heals yourself (stand still for a moment). With a team, if a nearby teammate is more hurt than you, it heals them right away instead. Her light bursts when it hits and hits spawners extra hard. Cannot pick up weapons.</li></ul></div>
       <div class="hc pxb"><h3>CONTROLLER</h3><ul><li>Connect a controller (like a Switch Pro Controller over Bluetooth) and press any button.</li><li>Change any key or controller button in <b>Settings</b>.</li><li><b>Left stick</b> or D-pad: move · <b>A</b> or <b>ZR</b>: attack · <b>B</b>: grab / open chest · <b>Y</b>: switch · <b>X</b>: forge · <b>+</b>: pause · <b>−</b>: skip tutorial</li><li>Wizard: <b>D-pad</b> and <b>L</b> summon monsters 1–5.</li><li>Menus: stick or D-pad to pick, <b>A</b> to press, <b>L</b> normal/hard, <b>R</b> change tab.</li></ul></div>
@@ -653,6 +666,7 @@ function startGame(k,keep){
   if(netOn()&&NET.mode==='battle')startBattle();
   if(S.daily){S.tutDone=true;if(tw('glass')){S.hero.max=Math.round(S.hero.max/2);S.hero.hp=S.hero.max}toast(`Daily challenge: ${S.daily.twist.name}! ${S.daily.twist.desc}`)}
   achHero(k);
+  if(!(keep&&keep.room>1))story(INTRO);
 }
 function enterRoom(n){
   if(S.hero.k==='witch')S.hero.hexes=enchMax(S.hero);
@@ -672,7 +686,7 @@ function enterRoom(n){
   if(n>1&&!isBossRoom(n)&&S.special!=='treasure'&&(n%(tw('gold')?2:3)===0))S.shopkeep={x:DX+120,y:WT+70};
   if(h.dead&&netOn()&&n>=h.deadRoom+3){h.dead=false;h.hp=Math.ceil(h.max*.5);h.hurt=0;setTimeout(()=>toast('You are back in the fight!'),1500)}
 }
-function roomDone(){addScore(50*S.room);if(S.special==='trap'){addCoins(15);if(!S.roomHurt)ach('trap')}if(S.room>=10)ach('r10');if(S.room>=20)ach('r20');if(S.daily&&S.room>=3)ach('daily')}
+function roomDone(){addScore(50*S.room);if(isBossRoom(S.room)&&!S.arena){const n=S.room;setTimeout(()=>{if(S&&S.room===n&&S.state!=='dead'&&!STORY&&mode==='game')story(bossAfterStory())},1500)}if(S.special==='trap'){addCoins(15);if(!S.roomHurt)ach('trap')}if(S.room>=10)ach('r10');if(S.room>=20)ach('r20');if(S.daily&&S.room>=3)ach('daily')}
 function roomKind(n){if(n<3||isBossRoom(n)||(S&&S.arena))return'normal';let h=(n*7919+(S?S.seed:0)*104729)>>>0;h=(h^(h>>>13))*1274126177>>>0;const r=(h%1000)/1000;return r<.1?'treasure':r<.22?'trap':'normal'}
 function roomNote(n){const rk=roomKind(n);if(rk==='treasure')return'Treasure room! Open 1 of the 3 chests';if(rk==='trap')return'Trap room! Watch out for spikes and arrows';return isBossRoom(n)?`Boss fight: the ${bossName(n)}!`:hasSpawners(n)?'Smash the spawners or the monsters keep coming':''}
 /* ---------- door cutscene ---------- */
@@ -713,7 +727,7 @@ function cutscene(dt){
     S.fade=Math.max(0,1-S.cut*1.4);
     const done=walkTo(h,DX,WB-44,Math.max(95,h.spd*.85),dt);h.aim=-Math.PI/2;
     let i=0;for(const u of S.units){if(u.team!=='ally')continue;walkTo(u,DX+((i%3)-1)*42,WB-92-Math.floor(i/3)*34,130,dt);i++}
-    if(done&&S.cut>1.2&&(auth||NET.hst==='play')){S.state='play';S.rt=0;if(S.room===1&&!S.tutDone&&!netOn()){S.tutDone=true;tutStart()}else{const note=roomNote(S.room);if(note)toast(note)}}
+    if(done&&S.cut>1.2&&(auth||NET.hst==='play')){S.state='play';S.rt=0;if(isBossRoom(S.room)&&!S.arena)story(bossIntroStory());if(S.room===1&&!S.tutDone&&!netOn()){S.tutDone=true;tutStart()}else{const note=roomNote(S.room);if(note)toast(note)}}
   }
 }
 function makeWave(n){
@@ -838,6 +852,7 @@ function setPadBind(i){const a=CAP.a,old=PB[a];for(const k in PB)if(k!==a&&PB[k]
 function openSettings(){if(S&&!paused&&S.state!=='dead')pause();CAP=null;renderSettings();$('settings').hidden=false;const f=$('settings').querySelector('.bindB');if(f&&PAD.on)f.focus()}
 function closeSettings(){CAP=null;$('settings').hidden=true}
 addEventListener('keydown',e=>{
+  if(STORY){if(e.code==='Escape'||e.code===KB_B.skip)storyEnd();else if(e.code==='Enter'||e.code==='Space'||e.code===KB_B.attack||e.code==='NumpadEnter'){e.preventDefault();storyNext()}return}
   if(!$('settings').hidden){
     if(CAP&&CAP.kind==='k'){e.preventDefault();setBind(e.code);return}
     if(e.code==='Escape'){closeSettings();return}return}
@@ -944,6 +959,7 @@ function damage(u,dmg,isHero,exact){
   if(u.dead||u.down)return;dmg=Math.max(1,Math.round(exact?dmg:dmg*rnd(.9,1.1)));
   if(u.remote){netEv(['d',u.pid,dmg,0,0,NET.tag,BOSS_HIT?1:0]);u.hurt=.13;S.texts.push({x:u.x+rnd(-6,6),y:u.y-(u.rp?50:u.r*2.6+12),v:String(dmg),life:.75,c:u.team==='ally'?'#d9b8ff':'#ffe08a'});sfx(220+Math.random()*80,.05,'square',.025,.6);return}
   if(isHero&&u.inv>0)return;
+  if(isHero&&u===S.hero&&STORY)return;   // reading a story in co-op: you can't be hurt
   if(isHero&&u===S.hero&&S){S.roomHurt=true;if(S.units.some(o=>o.t==='boss'&&!o.dead))S.bossHurt=true}
   if(isHero&&u===S.hero&&hasBuff('shd'))dmg=Math.max(1,Math.round(dmg*.6));
   // ninjas are slippery: boss attacks only do a bit over half damage to them
@@ -1058,7 +1074,7 @@ function onMyKill(t,elite,x,y){
   if(S.combo>=20)ach('combo');ach('first');if(elite)ach('elite');if(t==='boss'){ach('boss');if(!S.bossHurt)ach('untouch');addScore(500)}}
 const ACHS=[['first','First Blood','Defeat a monster'],['boss','Boss Slayer','Defeat a boss'],['untouch','Untouchable','Defeat a boss without getting hit'],['r10','Deep Diver','Reach room 10'],['r20','Dungeon Master','Reach room 20'],
   ['combo','Combo King','Get a 20 combo'],['elite','Elite Hunter','Defeat an elite monster'],['rich','Rich','Have 100 gold at once'],['spender','Big Spender','Buy 5 things from the merchant'],['treasure','Treasure Hunter','Find a treasure room'],
-  ['trap','Trap Dodger','Clear a trap room without getting hurt'],['bonus','Bonus Champ','Win a bonus wave'],['daily','Daily Player','Reach room 3 in a daily challenge'],['heroes','Hero Collector','Play as every hero']];
+  ['trap','Trap Dodger','Clear a trap room without getting hurt'],['bonus','Bonus Champ','Win a bonus wave'],['daily','Daily Player','Reach room 3 in a daily challenge'],['heroes','Hero Collector','Play as every hero'],['keeper','The New Keeper','Beat all 7 Lords of the Deep']];
 let ACH={};try{ACH=JSON.parse(localStorage.getItem('dk-ach')||'{}')}catch(e){}
 function ach(id){if(ACH[id]||(S&&S.arena))return;const a=ACHS.find(x=>x[0]===id);if(!a)return;ACH[id]=Date.now();try{localStorage.setItem('dk-ach',JSON.stringify(ACH))}catch(e){}
   setTimeout(()=>{toast(`Achievement unlocked: ${a[1]}!`);sfx(784,.12,'square',.05);setTimeout(()=>sfx(1046,.12,'square',.05),120);setTimeout(()=>sfx(1318,.25,'square',.05),240)},400);if(!$('rcards').hidden)recordCards()}
@@ -1824,6 +1840,76 @@ function openTChest(i){if(!S.tchests||S.tpicked)return;const h=S.hero;S.tpicked=
     c.open=true;c.mine=j===i;c.txt=txt;c.kind=L.kind;
     if(j===i)burst(c.x,c.y,L.kind==='power'?'#b98cff':'#ffd34d',L.kind==='power'?34:22)});
 }
+/* ---------- story: become the new Dungeon Keeper ---------- */
+const SPIRIT='THE OLD KEEPER';
+const INTRO=[
+  {scene:'sleep',txt:'For a hundred years, the Dungeon Keeper guarded the deep places under the hill. While the Keeper watched, the monsters slept.'},
+  {scene:'dark',txt:"Then one night, the Keeper's lantern went dark... and the Keeper was gone."},
+  {scene:'lords',txt:'Without a Keeper, the dungeon woke up. Seven Lords of the Deep rose up to take it for themselves, and their monsters started climbing toward the village.'},
+  {who:SPIRIT,pic:'ghost',txt:'Hero... can you hear me? I am all that is left of the old Keeper. The dungeon needs a new Keeper, or the monsters will never stop.'},
+  {who:SPIRIT,pic:'ghost',txt:'Beat the seven Lords of the Deep. Whoever beats them all becomes the new Dungeon Keeper. Now go... enter the dungeon!'}];
+const BOSS_SAY=[
+  "SMASH! Tiny hero wants to be Keeper? Ogre King is Keeper now! Ogre King smash you flat!",
+  "Flesh is weak. Bones are forever. Join my army, little hero... as a skeleton!",
+  "The old Keeper kept the fires low. Not me. I'll let the whole dungeon BURN!",
+  "Orcs bow to no Keeper! Lift your weapon and show me you're worth fighting!",
+  "Ssso cold down here... Stay a while, hero. Stay forever, frozen in my ice.",
+  "I was the Keeper's shadow for a hundred years. Now I want his crown, and you're in my way.",
+  "You beat six Lords? Impressive. But the storm at the bottom of the world has never lost."];
+const AFTER_SAY=[
+  "The Ogre King is beaten! One Lord down. I can feel the whole dungeon shaking... Six Lords remain.",
+  "The Bone Tyrant falls apart! You're stronger than you look. Five Lords remain.",
+  "The Pyromancer's fire goes out. The halls are growing calmer already. Four Lords remain.",
+  "Even the Orc Warlord falls! Your name is starting to echo through these halls. Three Lords remain.",
+  "The Cryomancer's ice cracks and melts away. Only two Lords stand between you and the Keeper's crown.",
+  "The Shadow Keeper... he was my own shadow, gone bad. Thank you, hero. One Lord remains: the Stormcaller, at the very bottom."];
+function storyEnding(){return[
+  {who:SPIRIT,pic:'ghost',txt:'The storm is over. All seven Lords of the Deep have fallen.'},
+  {scene:'lit',txt:"At the bottom of the dungeon, the Keeper's old lantern flickers... and lights up again."},
+  {who:SPIRIT,pic:'ghost',txt:'The lantern chose you. From this day on, you are the new DUNGEON KEEPER!'},
+  {who:'THE NEW KEEPER',pic:S.k,crown:1,txt:'*The monsters bow. The dungeon goes quiet. The village above is safe.*'},
+  {scene:'rise',txt:'THE END... or is it? Deep below, the Lords are already rising again, stronger than before. A Keeper\'s work is never done!'}]}
+let STORY=null;
+function story(pages,done){if(!S||S.arena||(netOn()&&NET.mode==='battle')||!pages||!pages.length){done&&done();return}
+  STORY={pages,i:0,done,shown:0,full:''};inp.atk=false;inp.x=inp.y=0;sid=null;stickRest();$('story').hidden=false;stPage();if(PAD.on)$('stNext').focus({preventScroll:true})}
+function stPage(){const p=STORY.pages[STORY.i];$('stBox').classList.toggle('nar',!p.pic);$('stWho').textContent=p.who||'';STORY.full=p.txt;STORY.shown=0;$('stTxt').textContent='';
+  $('stNext').textContent=STORY.i===STORY.pages.length-1?'GO!':'NEXT';$('stPg').textContent=STORY.pages.length>1?`${STORY.i+1}/${STORY.pages.length}`:'';
+  const box=$('stBox');box.style.animation='none';void box.offsetWidth;box.style.animation='';$('stScene').hidden=!p.scene;STORY.t=0;if(p.scene)drawScene(p.scene,0);
+  if(p.pic){const cv=$('stPic'),g=cv.getContext('2d');g.imageSmoothingEnabled=false;g.fillStyle='#0d0a12';g.fillRect(0,0,96,96);
+    for(let i=0;i<14;i++){g.fillStyle=i%2?'#151019':'#120d16';g.fillRect(0,i*7,96,7)}
+    try{const im=simg(p.pic)[0][0],sc=Math.max(1,Math.floor(Math.min(72/im.width,(p.crown?64:72)/im.height))),w=im.width*sc,h=im.height*sc,x=Math.round((96-w)/2),y=Math.round((96-h)/2)+(p.crown?8:4);
+      g.fillStyle='#00000066';g.fillRect(x+4,y+h-4,w-8,6);g.drawImage(im,x,y,w,h);
+      if(p.crown){const cx=48,cy=y-4,u=4;g.fillStyle='#140d16';g.fillRect(cx-4*u-2,cy-3*u-2,8*u+4,3*u+4);g.fillStyle='#ffd34d';g.fillRect(cx-4*u,cy-u,8*u,u);[-4,-1,2].forEach((o,j)=>g.fillRect(cx+o*u+(j===1?1:0),cy-3*u,(j===1?2:2)*u,2*u));g.fillStyle='#e0484a';g.fillRect(cx-u/2,cy-u,u,u)}}catch(e){}}}
+function drawScene(name,t){const cv=$('stScene'),g=cv.getContext('2d'),W=240,H=84;g.imageSmoothingEnabled=false;
+  const dark=name==='dark'||name==='lords'||name==='rise';
+  for(let y=0;y<H;y++)for(let x=0;x<W;x+=10){const row=Math.floor(y/6),off=(row%2)*5,m=y%6===5||(x+off)%10===0;g.fillStyle=m?'#120d16':(((x+off)/10+row)%3?'#241c2c':'#281f31');g.fillRect(x,y,10,1)}
+  g.fillStyle='#16111b';g.fillRect(0,68,W,16);g.fillStyle='#2c2236';g.fillRect(0,68,W,1);
+  const lx=120,ly=24,on=name==='sleep'||name==='lit',fl=on?.85+Math.sin(t*9)*.08+Math.sin(t*23)*.05:0,big=name==='lit'?1.5:1;
+  if(on){const gr=g.createRadialGradient(lx,ly+8,2,lx,ly+8,70*big);gr.addColorStop(0,`rgba(255,190,90,${.55*fl})`);gr.addColorStop(1,'rgba(255,150,60,0)');g.fillStyle=gr;g.fillRect(0,0,W,H)}
+  else{g.fillStyle='rgba(0,0,0,.45)';g.fillRect(0,0,W,H)}
+  // lantern on its hook
+  g.fillStyle='#5a4a3a';g.fillRect(lx,8,1,8);g.fillStyle='#140d16';g.fillRect(lx-5,15,11,17);g.fillStyle='#6e5a3a';g.fillRect(lx-4,16,9,2);g.fillRect(lx-4,29,9,2);
+  g.fillStyle=on?(fl>.88?'#ffe9a8':'#ffd27a'):'#2a2430';g.fillRect(lx-3,18,7,11);if(on){g.fillStyle='#ff9d3b';g.fillRect(lx-1,22,3,5);g.fillStyle='#fff6d8';g.fillRect(lx,23,1,3)}
+  const spr=(k,x,y,sc,flip,a)=>{try{const im=simg(k)[Math.floor(t*2)%2][0];g.save();g.globalAlpha=a==null?1:a;if(flip){g.translate(x+im.width*sc,y);g.scale(-1,1);g.drawImage(im,0,0,im.width*sc,im.height*sc)}else g.drawImage(im,x,y,im.width*sc,im.height*sc);g.restore()}catch(e){}};
+  if(name==='sleep'||name==='dark'){['zombie','goblin','skeleton','orc'].forEach((k,i)=>{const x=[28,62,160,196][i];spr(k,x,52,1,i>1,name==='dark'?.7:1);
+      if(name==='sleep'){const z=(t*.6+i*.37)%1;g.globalAlpha=1-z;g.fillStyle='#c9bfe0';g.font='8px monospace';g.fillText('z',x+12+z*6,48-z*14);g.globalAlpha=1}
+      else{g.fillStyle='#ff4040';g.fillRect(x+5,56,1,1);g.fillRect(x+8,56,1,1)}})}
+  if(name==='lords'||name==='rise'){BOSSKIN.forEach((k,i)=>{const x=10+i*32,bob=Math.round(Math.sin(t*2+i)*1.5);
+      const gr=g.createRadialGradient(x+12,60,1,x+12,60,18);gr.addColorStop(0,name==='rise'?'rgba(120,60,200,.5)':'rgba(224,72,74,.45)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(x-8,40,40,30);
+      spr(k,x,38+bob,1,i>3,name==='rise'?.55+.25*Math.sin(t*3+i):1)})}
+  if(name==='lit'){spr(S.k,lx-20,40,1.5,false,1);g.fillStyle='#ffd34d';const cx=lx-20+Math.round(simg(S.k)[0][0].width*1.5/2);g.fillRect(cx-6,36,12,3);g.fillRect(cx-6,32,3,4);g.fillRect(cx-1,31,3,5);g.fillRect(cx+4,32,3,4);g.fillStyle='#e0484a';g.fillRect(cx,36,2,2);
+    for(let i=0;i<10;i++){const a=(t*.5+i/10)%1;g.fillStyle=`rgba(255,220,120,${1-a})`;g.fillRect(lx-60+i*12,70-a*50,1,1)}}}
+function storyNext(){if(!STORY)return;if(STORY.shown<STORY.full.length){STORY.shown=STORY.full.length;$('stTxt').textContent=STORY.full;return}
+  sfx(520,.04,'square',.03);STORY.i++;if(STORY.i>=STORY.pages.length)storyEnd();else stPage()}
+function storyEnd(){if(!STORY)return;const f=STORY.done;STORY=null;$('story').hidden=true;f&&f()}
+function storyTick(dt){if(!STORY)return;STORY.t=(STORY.t||0)+dt;STORY.all=(STORY.all||0)+dt;if(netOn()&&STORY.all>30){storyEnd();return}   // co-op can't pause, so a story can't hold you safe forever
+  const sc=STORY.pages[STORY.i].scene;if(sc)drawScene(sc,STORY.t);if(STORY.shown>=STORY.full.length)return;const before=STORY.shown|0;STORY.shown=Math.min(STORY.full.length,STORY.shown+dt*48);const n=STORY.shown|0;
+  if(n!==before){$('stTxt').textContent=STORY.full.slice(0,n);if(n%3===0&&/\w/.test(STORY.full[n-1]||''))sfx(STORY.pages[STORY.i].pic==='ghost'?700:STORY.pages[STORY.i].pic?260:440,.02,'square',.012)}}
+function bossIntroStory(){const t=bossTier(S.room),i=(t-1)%BOSSN.length;
+  return[{who:bossName(S.room),pic:BOSSKIN[i],txt:t<=BOSSN.length?BOSS_SAY[i]:"I'm back! The dungeon made me stronger. This time the crown is MINE!"}]}
+function bossAfterStory(){const t=bossTier(S.room),i=(t-1)%BOSSN.length;
+  if(t===BOSSN.length){ach('keeper');return storyEnding()}
+  return[{who:SPIRIT,pic:'ghost',txt:t<BOSSN.length?AFTER_SAY[i]:'Another Lord falls. Rest easy, Keeper... until the next one rises.'}]}
 /* ---------- the merchant's shop ---------- */
 function shopItems(){const h=S.hero,r=S.room,c=n=>Math.round(n*(1+r*.04));const it=[];
   it.push({id:'heal',name:'Full health',desc:'Fill your health bar',price:c(12),ok:()=>h.hp<h.max,fn:()=>{h.hp=h.max}});
@@ -2318,11 +2404,12 @@ $('diffN').addEventListener('click',()=>setHard(false));$('diffH').addEventListe
 function openHelp(){if(S&&!paused&&S.state!=='dead')pause();$('help').hidden=false;$('helpClose').focus()}
 function closeHelp(){$('help').hidden=true}
 ['helpB','helpB2','helpB3','helpB4'].forEach(id=>$(id).addEventListener('click',openHelp));
-['setB2','setB3','setB4'].forEach(id=>$(id).addEventListener('click',openSettings));$('shopClose').addEventListener('click',closeShop);$('setClose').addEventListener('click',closeSettings);
+['setB2','setB3','setB4'].forEach(id=>$(id).addEventListener('click',openSettings));$('stNext').addEventListener('click',e=>{e.stopPropagation();storyNext()});$('stSkip').addEventListener('click',e=>{e.stopPropagation();storyEnd()});$('story').addEventListener('click',()=>storyNext());
+$('shopClose').addEventListener('click',closeShop);$('setClose').addEventListener('click',closeSettings);
 $('padSwap').addEventListener('click',()=>{PSWAP=!PSWAP;try{localStorage.setItem('dk-padswap',PSWAP?'1':'0')}catch(e){}renderSettings();$('padSwap').focus();sfx(660,.06,'triangle',.04);toast(PSWAP?'A/B and X/Y swapped':'Buttons back to normal')});
 $('setReset').addEventListener('click',()=>{KB_B={...KDEF};PB={...PDEF};CAP=null;saveBinds();bindLabels();renderSettings();toast('Controls reset')});$('helpClose').addEventListener('click',closeHelp);
 function toMenu(){$('roomCard').style.opacity='0';S=null;$('tut').hidden=true;$('choice').hidden=true;setHint(null);S=null;paused=false;mode='menu';['over','pauseOv','hud','ctl','bossB'].forEach(id=>$(id).hidden=true);$('menu').hidden=false;$('menu').classList.remove('reveal');showBest();buildFloor(1);resize()}
-function showOver(){
+function showOver(){if(STORY){STORY=null;$('story').hidden=true}
   if(netOn()){$('overT').textContent=`${(NET.party||'YOUR PARTY').toUpperCase()} FELL IN ROOM ${S.room}`;const r=NET.mode==='coop'?saveScore():null;$('overS').textContent=`Rooms cleared together: ${Math.max(0,S.room-1)}${NET.mode==='coop'?` · Your score: ${S.score|0}`:''}${r&&r.rank===0?' · NEW HIGH SCORE!':''}`}
   else{$('overT').textContent=`YOU FELL IN ROOM ${S.room}`;const r=saveScore();$('overS').innerHTML=`Score: <b>${S.score|0}</b>${r&&r.rank===0?' · <b style="color:#ffd34d">NEW HIGH SCORE!</b>':''} · Rooms cleared: ${S.room-1} · Enemies defeated: ${S.kills} · Deepest ever: ${best}${S.daily?`<br>Daily challenge (${S.daily.twist.name}) · today's best: ${Math.max(S.score|0,+localStorage.getItem('dk-daily-'+S.daily.key)||0)}`:''}`}
   overButtons();$('over').hidden=false;$('ctl').hidden=true}
@@ -2365,7 +2452,7 @@ addEventListener('gamepaddisconnected',()=>{PAD.x=PAD.y=0;PAD.atk=false;toast('C
 addEventListener('keydown',()=>{if(PAD.on)padLabels(false)},true);
 addEventListener('pointerdown',()=>{if(PAD.on)padLabels(false)},true);
 function padScope(){
-  for(const id of ['settings','shop','help','choice','pauseOv','over','lobby','modes','menu'])if(!$(id).hidden)return $(id);
+  for(const id of ['story','settings','shop','help','choice','pauseOv','over','lobby','modes','menu'])if(!$(id).hidden)return $(id);
   return null}
 function padPick(root){const ok=el=>el&&!el.disabled&&el.offsetParent!==null&&el.getBoundingClientRect().width>0;
   for(const sel of ['.bindB.wait','#mSolo','.card[data-k]','.main','button'])for(const el of root.querySelectorAll(sel))if(ok(el)&&el.tagName!=='INPUT')return el;return null}
@@ -2390,12 +2477,13 @@ function padPoll(dt){
   if(GB.some(x=>x&&x.pressed)||ax||ay)padLabels(true);
   if(CAP&&CAP.kind==='p'&&!$('settings').hidden){const i=GB.findIndex((x,i)=>b(i)&&!was(i));if(i>=0){PAD.prev=GB.map((x,j)=>b(j));PAD.prev[i]=true;setPadBind(i);return}PAD.prev=GB.map((x,j)=>b(j));return}
   const wiz=S&&S.hero&&S.hero.k==='wizard';
-  const inMenu=!!padScope()&&!(S&&$('pauseOv').hidden&&$('choice').hidden&&$('over').hidden&&$('help').hidden&&$('shop').hidden);
+  const inMenu=!!padScope()&&!(S&&$('story').hidden&&$('pauseOv').hidden&&$('choice').hidden&&$('over').hidden&&$('help').hidden&&$('shop').hidden);
   if(mode==='title'&&!pix&&$('help').hidden){if(tap(0)||tap(1)||tap(9))beginStart();if(tap(8))openHelp()}
   else if(inMenu||(!S&&padScope())){
     PAD.x=PAD.y=0;PAD.atk=false;PAD.navT-=dt;padAutoFocus();
     let nx=(dR?1:dL?-1:0)||(Math.abs(ax)>.6?Math.sign(ax):0),ny=(dD?1:dU?-1:0)||(Math.abs(ay)>.6?Math.sign(ay):0);
     if(nx||ny){if(PAD.navT<=0){padNav(nx,nx?0:ny);PAD.navT=PAD.moved?.18:.35;PAD.moved=true}}else{PAD.navT=0;PAD.moved=false}
+    if(STORY&&tap(8)){storyEnd();PAD.prev=GB.map((x,j)=>b(j));return}
     if(tap(0)||tap(1))padPress();
     if(!S&&tap(4)&&(!$('modes').hidden||!$('menu').hidden))setHard(!HARD);
     if(!S&&tap(5)&&!$('menu').hidden)showTab(TABS[(TABS.indexOf(curTab)+1)%TABS.length]);
@@ -2411,7 +2499,7 @@ function padPoll(dt){
   }
   PAD.prev=GB.map((x,i)=>b(i));
 }
-function frame(ts){const dt=Math.min(.05,(ts-last)/1000||0);last=ts;try{padPoll(dt);if(S&&!paused)update(dt);if(NET&&!NET.started)lobbyTick();if(pix)stepPix(dt);draw()}catch(err){console.error(err)}requestAnimationFrame(frame)}
+function frame(ts){const dt=Math.min(.05,(ts-last)/1000||0);last=ts;try{padPoll(dt);if(STORY)storyTick(dt);if(S&&!paused&&!(STORY&&!netOn()))update(dt);if(NET&&!NET.started)lobbyTick();if(pix)stepPix(dt);draw()}catch(err){console.error(err)}requestAnimationFrame(frame)}
 
 function boot(d){
   buildFloor(1);showBest();
